@@ -1,0 +1,16 @@
+export const theme = {
+  bg: '#12151c',
+  panel: '#1a1f2b',
+  text: '#eef1f6',
+  muted: '#9aa3b5',
+  border: '#2c3446',
+  borderStrong: '#3d465c',
+  accent: '#6dd4a8',
+  accentSoft: 'rgba(109, 212, 168, 0.16)',
+  squareLight: '#e8edc8',
+  squareDark: '#6b8f4e',
+  whitePiece: '#ffffff',
+  whitePieceStroke: '#2a3140',
+  blackPiece: '#12151c',
+  danger: '#e85d5d',
+} as const

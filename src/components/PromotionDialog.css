@@ -1,0 +1,82 @@
+.promotion-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.72);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+}
+
+.promotion-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  min-width: min(92vw, 320px);
+}
+
+.promotion-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.promotion-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.promotion-options {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.promotion-piece {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 2.25rem;
+  line-height: 1;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--square-dark);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+  display: grid;
+  place-items: center;
+}
+
+.promotion-glyph.white-piece,
+.promotion-glyph.black-piece {
+  user-select: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.promotion-glyph.white-piece {
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #2a3140;
+  paint-order: stroke fill;
+}
+
+.promotion-glyph.black-piece {
+  color: #12151c;
+}
+
+.promotion-piece:hover {
+  transform: translateY(-2px);
+  background: var(--accent-soft);
+}
+
+.promotion-cancel {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
