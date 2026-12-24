@@ -13,10 +13,13 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.chessgame.app"
+      "bundleIdentifier": "com.dannyWorks.knightrix",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.chessgame.app",
+      "package": "com.dannyWorks.knightrix",
       "adaptiveIcon": {
         "backgroundColor": "#12151c",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -26,6 +29,14 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "5a0d4205-02f3-49a2-80a2-2f9d6be533bd"
+      }
+    },
+    "plugins": [
+      "expo-audio"
+    ]
   }
 }

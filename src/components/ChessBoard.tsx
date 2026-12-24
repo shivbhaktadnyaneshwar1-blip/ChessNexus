@@ -16,6 +16,8 @@ interface ChessBoardProps {
   lastMove: LastMoveHighlight | null
   interactive: boolean
   onSquareClick: (square: Square) => void
+  /** When set, board uses this square size (full-screen play mode). */
+  boardSize?: number
 }
 
 export function ChessBoard({
@@ -26,9 +28,10 @@ export function ChessBoard({
   lastMove,
   interactive,
   onSquareClick,
+  boardSize: boardSizeProp,
 }: ChessBoardProps) {
   const { width } = useWindowDimensions()
-  const boardSize = Math.min(width - 32, 400)
+  const boardSize = boardSizeProp ?? Math.min(width - 32, 400)
   const squareSize = boardSize / 8
 
   const displayFiles = useMemo(

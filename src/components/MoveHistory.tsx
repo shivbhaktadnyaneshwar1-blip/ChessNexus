@@ -3,9 +3,10 @@ import { theme } from '../theme'
 
 interface MoveHistoryProps {
   history: string[]
+  compact?: boolean
 }
 
-export function MoveHistory({ history }: MoveHistoryProps) {
+export function MoveHistory({ history, compact }: MoveHistoryProps) {
   const pairs: { num: number; white: string; black?: string }[] = []
   for (let i = 0; i < history.length; i += 2) {
     pairs.push({
@@ -13,6 +14,20 @@ export function MoveHistory({ history }: MoveHistoryProps) {
       white: history[i],
       black: history[i + 1],
     })
+  }
+
+  if (compact) {
+    const line = pairs
+      .map((row) => `${row.num}. ${row.white}${row.black ? ` ${row.black}` : ''}`)
+      .join('  ')
+    return (
+      <View style={styles.compactRoot}>
+        <Text style={styles.compactTitle}>Moves</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled>
+          <Text style={styles.compactLine}>{line || '—'}</Text>
+        </ScrollView>
+      </View>
+    )
   }
 
   return (
@@ -76,5 +91,23 @@ const styles = StyleSheet.create({
     color: theme.text,
     fontFamily: 'monospace',
     fontSize: 13,
+  },
+  compactRoot: {
+    flex: 1,
+    gap: 6,
+    minWidth: 0,
+  },
+  compactTitle: {
+    color: theme.muted,
+    fontSize: 11,
+    fontWeight: '600',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
+  compactLine: {
+    color: theme.text,
+    fontFamily: 'monospace',
+    fontSize: 13,
+    paddingRight: 8,
   },
 })
