@@ -1,6 +1,0 @@
-.app-shell {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent),
-    var(--bg);
-}

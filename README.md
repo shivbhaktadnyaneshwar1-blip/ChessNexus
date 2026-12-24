@@ -1,33 +1,47 @@
-# Chess Game
+# Chess (React Native / Expo)
 
-Browser chess app with full rules (via [chess.js](https://github.com/jhlywa/chess.js)), local two-player mode, and a simple computer opponent.
+Cross-platform chess app for **Android**, **iOS**, and **web** (optional), built with **Expo** and **React Native**. Same rules engine as before (`chess.js`): two-player local, vs computer, undo, promotion, PGN copy.
 
-## Features
+## Prerequisites
 
-- Legal move validation, check / checkmate / stalemate, castling, en passant, promotion picker
-- Click or drag pieces; highlights for selection, legal targets, and last move
-- Move list in SAN notation, undo, flip board, copy PGN
-- **2 players** on one device or **vs computer** (you play White; 3-ply minimax engine)
+- [Node.js](https://nodejs.org/) 18+
+- **Android**: [Android Studio](https://developer.android.com/studio) emulator or a device with [Expo Go](https://play.google.com/store/apps/details?id=host.exp.exponent)
+- **iOS** (Mac): Xcode simulator or Expo Go on iPhone
 
-## Quick start
+## Run
 
 ```bash
 cd chess-game
 npm install
-npm run dev
+npm start
 ```
 
-Open the URL shown in the terminal (usually `http://localhost:5173`).
+Then:
 
-## Scripts
+| Command | What it does |
+|--------|----------------|
+| `npm run android` | Open on Android emulator / device |
+| `npm run ios` | Open on iOS simulator (macOS only) |
+| `npm run web` | Browser (Expo web) |
 
-| Command        | Description        |
-|----------------|--------------------|
-| `npm run dev`  | Development server |
-| `npm run build`| Production build   |
-| `npm run preview` | Preview build   |
+With `npm start`, scan the QR code in **Expo Go** on your phone to run the app without a full native build.
+
+## Production Android APK / AAB
+
+Use [EAS Build](https://docs.expo.dev/build/setup/) (Expo account):
+
+```bash
+npx eas-cli build --platform android
+```
+
+## Project layout
+
+- `App.tsx` — entry UI shell
+- `src/hooks/useChessGame.ts` — game state, undo, computer
+- `src/components/` — board and screens (React Native)
+- `src/chess/` — engine helpers
 
 ## Stack
 
-- React 19 + TypeScript + Vite
-- chess.js for rules and PGN
+- Expo ~58, React Native 0.88, React 19
+- chess.js, expo-clipboard

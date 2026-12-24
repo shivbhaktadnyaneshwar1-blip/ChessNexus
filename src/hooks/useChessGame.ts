@@ -203,7 +203,7 @@ export function useChessGame({ mode }: UseChessGameOptions) {
 
     computerLock.current = true
     setIsThinking(true)
-    const timer = window.setTimeout(() => {
+    const timer = setTimeout(() => {
       const move = chooseComputerMove(chessRef.current, 3)
       if (move) {
         chessRef.current.move(move)
@@ -215,7 +215,7 @@ export function useChessGame({ mode }: UseChessGameOptions) {
     }, 400)
 
     return () => {
-      window.clearTimeout(timer)
+      clearTimeout(timer)
       setIsThinking(false)
     }
   }, [revision, mode, pendingPromotion, bump])
